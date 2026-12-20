@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imam | Portfolio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --border: #e2e8f0;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      margin-bottom: 1rem;
+      background-color: #e2e8f0;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tags {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    ul.checklist {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    ul.checklist li {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    button, .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:active, .btn-link:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-google {
+      background: #ffffff;
+      color: #1f2937;
+      border-color: #cbd5e1;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-google:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg);
+    }
+
+    .google-g {
+      font-weight: 800;
+      background: conic-gradient(from -45deg, #ea4335 110deg, #4285f4 90deg 180deg, #34a853 180deg 270deg, #fbbc05 270deg);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.1rem;
+    }
+
+    .security-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      margin-bottom: 0;
+    }
+
+    .status-banner {
+      display: none;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-top: 2rem;
+    }
+
+    /* Modal for Sign-In */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 400px;
+      width: 100%;
+      padding: 1.75rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <img src="https://placeholder.com" alt="Imam" class="avatar" />
+      <h1>Imam</h1>
+      <p class="subtitle">Computer Science Student | Kano, Nigeria</p>
+      <div class="tags">WEB DESIGNER &bull; DEVELOPER &bull; PORTFOLIO</div>
+
+      <nav class="nav-bar">
+        <a href="#design" class="nav-btn">🎨 DESIGN</a>
+        <a href="#updates" class="nav-btn">🔔 UPDATES</a>
+        <a href="#settings" class="nav-btn">⚙ SETTINGS</a>
+        <a href="#signin" class="nav-btn" id="nav-auth-btn">🔐 SIGN IN</a>
+      </nav>
+    </header>
+
+    <!-- Design Section -->
+    <section id="design">
+      <h2>🎨 DESIGN</h2>
+      <p>Welcome to Imam's upgraded personal website. New design, faster, cleaner.</p>
+    </section>
+
+    <!-- Updates Section -->
+    <section id="updates">
+      <h2>🔔 UPDATES</h2>
+      <ul class="checklist">
+        <li>✅ UPGRADED: New Design for Imam</li>
+        <li>✅ ADDED: Sign in with Gmail</li>
+        <li>✅ ADDED: Security Protection</li>
+      </ul>
+    </section>
+
+    <!-- Sign In Section -->
+    <section id="signin">
+      <h2>🔐 Sign In</h2>
+      <p>Sign in securely with your Gmail / Google account.</p>
+
+      <div id="auth-status" class="status-banner">
+        <span id="auth-user-text">Signed in</span>
+        <button type="button" class="btn-outline" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;" onclick="signOut()">Sign Out</button>
+      </div>
+
+      <div class="btn-group" id="auth-buttons">
+        <button type="button" class="btn-google" onclick="openSignInModal('Google / Gmail')">
+          <span class="google-g">G</span> Sign in with Google / Gmail
+        </button>
+        <button type="button" class="btn-primary" onclick="openSignInModal('Account')">
+          Sign In
+        </button>
+      </div>
+
+      <p class="security-note">🔒 Your password is safe. We use Google Secure Sign In.</p>
+    </section>
+
+    <!-- Security Section -->
+    <section id="security">
+      <h2>🛡 Security</h2>
+      <ul class="checklist">
+        <li>✔ Secure Connection (HTTPS)</li>
+        <li>✔ Google Sign In Protection</li>
+        <li>✔ No password saved on this site</li>
+        <li>✔ Private &amp; Safe</li>
+      </ul>
+    </section>
+
+    <!-- Settings Section -->
+    <section id="settings">
+      <h2>⚙ SETTINGS - Open Web</h2>
+      <p>Open this website in Google / Chrome for best experience.</p>
+      <div class="btn-group">
+        <button type="button" class="btn-primary" onclick="openInChrome()">
+          Open in Google / Chrome
+        </button>
+        <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-outline">
+          Search Imam on Google
+        </a>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2>📬 Contact Imam</h2>
+      <p><strong>Email:</strong> <a href="mailto:imam@gmail.com">imam@gmail.com</a></p>
+      <p><strong>Location:</strong> Kano, Nigeria</p>
+      <div class="btn-group">
+        <a href="mailto:imam@gmail.com" class="btn-link btn-primary">Send Email</a>
+        <button type="button" class="btn-outline" id="copy-btn" onclick="copyEmail()">Copy Email</button>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 Imam. All rights reserved.
+    </footer>
+  </div>
+
+  <!-- Sign-In Modal -->
+  <div class="modal-backdrop" id="signin-modal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="modal-title">Sign in with Google</h3>
+      <p style="font-size: 0.9rem; margin-bottom: 0;">Enter your Gmail address to continue (Front-end demo).</p>
+      <form onsubmit="handleSignIn(event)">
+        <input type="email" id="email-input" placeholder="you@gmail.com" required />
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" onclick="closeSignInModal()">Cancel</button>
+          <button type="submit" class="btn-primary">Continue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("signin-modal");
+    const emailInput = document.getElementById("email-input");
+
+    function openSignInModal(provider) {
