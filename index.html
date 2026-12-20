@@ -1,0 +1,417 @@
+diff --git a/root/index.html b/root/index.html
+index 0000000..0000000 100644
+--- a/root/index.html
++++ b/root/index.html
+@@ -1,413 +1,413 @@
+ <!doctype html>
+ <html lang="en">
+ <head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="theme-color" content="#090d0a">
+   <link rel="icon" href="data:,">
+   <title>Authorized Data Search</title>
+   <style>
+     :root {
+       color-scheme: dark;
+       --bg: #090d0a;
+       --panel: #101712;
+       --panel-2: #151d18;
+       --line: #26382d;
+       --text: #d8e8dc;
+       --muted: #85978b;
+       --green: #56d68a;
+       --green-bright: #79f2a9;
+       --danger: #ff7b7b;
+     }
+ 
+     * { box-sizing: border-box; }
+ 
+     body {
+       margin: 0;
+       min-height: 100vh;
+       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+       color: var(--text);
+       background:
+         linear-gradient(rgba(86, 214, 138, .025) 1px, transparent 1px),
+         linear-gradient(90deg, rgba(86, 214, 138, .025) 1px, transparent 1px),
+         var(--bg);
+       background-size: 28px 28px;
+     }
+ 
+     .shell {
+       width: min(1120px, calc(100% - 32px));
+       margin: 0 auto;
+       padding: 48px 0;
+     }
+ 
+     .eyebrow {
+       color: var(--green);
+       font-size: 12px;
+       letter-spacing: .14em;
+       text-transform: uppercase;
+     }
+ 
+     h1 {
+       margin: 10px 0 8px;
+       font-size: clamp(28px, 5vw, 52px);
+       line-height: 1;
+       letter-spacing: -.04em;
+     }
+ 
+     .subtitle {
+       max-width: 650px;
+       margin: 0 0 28px;
+       color: var(--muted);
+       line-height: 1.7;
+     }
+ 
+     .search-panel {
+       border: 1px solid var(--line);
+       border-radius: 14px;
+       background: rgba(16, 23, 18, .96);
+       box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+       overflow: hidden;
+     }
+ 
+     .terminal-bar {
+       display: flex;
+       align-items: center;
+       gap: 7px;
+       height: 42px;
+       padding: 0 14px;
+       border-bottom: 1px solid var(--line);
+       color: var(--muted);
+       font-size: 12px;
+     }
+ 
+     .dot {
+       width: 8px;
+       height: 8px;
+       border-radius: 50%;
+       background: #536258;
+     }
+ 
+     .dot:first-child { background: var(--green); }
+ 
+     .bar-title { margin-left: 6px; }
+ 
+     .search-row {
+       display: grid;
+       grid-template-columns: 1fr auto;
+       gap: 10px;
+       padding: 18px;
+     }
+ 
+     input, button {
+       min-height: 50px;
+       border-radius: 8px;
+       font: inherit;
+     }
+ 
+     input {
+       width: 100%;
+       border: 1px solid var(--line);
+       outline: none;
+       padding: 0 16px;
+       color: var(--text);
+       background: var(--bg);
+     }
+ 
+     input:focus {
+       border-color: var(--green);
+       box-shadow: 0 0 0 3px rgba(86, 214, 138, .12);
+     }
+ 
+     button {
+       border: 0;
+       padding: 0 20px;
+       color: #061109;
+       background: var(--green);
+       cursor: pointer;
+       font-weight: 800;
+     }
+ 
+     button:hover { background: var(--green-bright); }
+     button:disabled { cursor: wait; opacity: .65; }
+ 
+     .meta {
+       display: flex;
+       justify-content: space-between;
+       gap: 12px;
+       padding: 0 18px 16px;
+       color: var(--muted);
+       font-size: 12px;
+     }
+ 
+     .status { color: var(--green); }
+ 
+     .results {
+       display: grid;
+       gap: 10px;
+       margin-top: 16px;
+     }
+ 
+     .result {
+       padding: 18px;
+       border: 1px solid var(--line);
+       border-radius: 10px;
+       background: var(--panel);
+     }
+ 
+     .result:hover {
+       border-color: #3d5a48;
+       background: var(--panel-2);
+     }
+ 
+     .result-head {
+       display: flex;
+       justify-content: space-between;
+       gap: 16px;
+       margin-bottom: 8px;
+     }
+ 
+     .result-title {
+       color: var(--green-bright);
+       font-weight: 800;
+       word-break: break-word;
+     }
+ 
+     .result-score {
+       flex: none;
+       color: var(--muted);
+       font-size: 12px;
+     }
+ 
+     .result-body {
+       margin: 0;
+       color: #b1bfb5;
+       line-height: 1.6;
+       white-space: pre-wrap;
+     }
+ 
+     .result a {
+       color: var(--green);
+       text-decoration: none;
+     }
+ 
+     .empty, .error {
+       margin-top: 16px;
+       border: 1px dashed var(--line);
+       border-radius: 10px;
+       padding: 28px;
+       color: var(--muted);
+       text-align: center;
+     }
+ 
+     .error { border-color: rgba(255, 123, 123, .45); color: var(--danger); }
+ 
+     @media (max-width: 640px) {
+       .shell { width: min(100% - 20px, 1120px); padding-top: 24px; }
+       .search-row { grid-template-columns: 1fr; }
+       button { width: 100%; }
+       .meta { flex-direction: column; }
+       .result-head { flex-direction: column; gap: 4px; }
+     }
+   </style>
+ </head>
+ <body>
+   <main class="shell">
+     <div class="eyebrow">Authorized systems / Data desk</div>
+     <h1>SEARCH<span style="color:var(--green)">_</span>DATA</h1>
+     <p class="subtitle">
+       Search records from a system you own or are explicitly authorized to inspect.
+     </p>
+ 
+     <section class="search-panel" aria-label="Data search">
+       <div class="terminal-bar">
+         <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+         <span class="bar-title">query-terminal</span>
+       </div>
+ 
+       <form id="search-form">
+         <div class="search-row">
+           <label class="sr-only" for="search-input" style="position:absolute;left:-10000px">
+             Search authorized data
+           </label>
+           <input
+             id="search-input"
+             name="query"
+             type="search"
+             autocomplete="off"
+             placeholder="Search authorized records..."
+             aria-describedby="search-meta"
+           >
+           <button id="search-button" type="submit">EXECUTE</button>
+         </div>
+       </form>
+ 
+       <div class="meta" id="search-meta">
+         <span id="source-label">SOURCE: not configured</span>
+         <span class="status" id="status">READY</span>
+       </div>
+     </section>
+ 
+     <div id="results" class="results" aria-live="polite"></div>
+   </main>
+ 
+   <script>
+     // 1. Set endpoint to your own authorized API.
+     // 2. The page sends: GET <endpoint>?q=<search text>
+     // 3. Add an auth method inside the fetch request if your API requires it.
+     const SEARCH_CONFIG = {
+       endpoint: "",
+       timeoutMs: 10000
+     };
+ 
+     const form = document.querySelector("#search-form");
+     const input = document.querySelector("#search-input");
+     const button = document.querySelector("#search-button");
+     const results = document.querySelector("#results");
+     const status = document.querySelector("#status");
+     const sourceLabel = document.querySelector("#source-label");
+ 
+     sourceLabel.textContent = SEARCH_CONFIG.endpoint
+       ? `SOURCE: ${SEARCH_CONFIG.endpoint}`
+       : "SOURCE: demo / no API configured";
+ 
+     const demoRecords = [
+       {
+         title: "Authorized access log",
+         description: "Example record. Replace demoRecords with data returned by your API.",
+         score: "demo"
+       },
+       {
+         title: "Security inventory",
+         description: "Example asset record for an inventory or incident-response dashboard.",
+         score: "demo"
+       }
+     ];
+ 
+     function escapeHtml(value) {
+       const element = document.createElement("span");
+       element.textContent = value == null ? "" : String(value);
+       return element.innerHTML;
+     }
+ 
+     function safeUrl(value) {
+       if (!value) return "";
+       try {
+         const url = new URL(String(value), window.location.href);
+         return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+       } catch {
+         return "";
+       }
+     }
+ 
+     function normalizeRecords(payload) {
+       if (Array.isArray(payload)) return payload;
+       if (Array.isArray(payload.results)) return payload.results;
+       if (Array.isArray(payload.data)) return payload.data;
+       if (Array.isArray(payload.items)) return payload.items;
+       return [];
+     }
+ 
+     function getRecordFields(record, index) {
+       return {
+         title: record.title || record.name || record.id || `Result ${index + 1}`,
+         description: record.description || record.summary || record.body || JSON.stringify(record),
+         score: record.score != null ? String(record.score) : "",
+         url: record.url || record.link || ""
+       };
+     }
+ 
+     function renderRecords(records) {
+       if (!records.length) {
+         results.innerHTML = '<div class="empty">No matching records found.</div>';
+         return;
+       }
+ 
+       results.innerHTML = records.map((record, index) => {
+         const fields = getRecordFields(record, index);
+         const url = safeUrl(fields.url);
+         const title = url
+           ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(fields.title)}</a>`
+           : escapeHtml(fields.title);
+ 
+         return `
+           <article class="result">
+             <div class="result-head">
+               <div class="result-title">${title}</div>
+               ${fields.score ? `<div class="result-score">${escapeHtml(fields.score)}</div>` : ""}
+             </div>
+             <p class="result-body">${escapeHtml(fields.description)}</p>
+           </article>
+         `;
+       }).join("");
+     }
+ 
+     async function search(query) {
+       const controller = new AbortController();
+       const timeout = setTimeout(() => controller.abort(), SEARCH_CONFIG.timeoutMs);
+       button.disabled = true;
+ 
+       try {
+         status.textContent = "SEARCHING...";
+ 
+         if (!SEARCH_CONFIG.endpoint) {
+           await new Promise(resolve => setTimeout(resolve, 250));
+           const needle = query.toLowerCase();
+           const matches = demoRecords.filter(record =>
+             `${record.title} ${record.description}`.toLowerCase().includes(needle)
+           );
+           renderRecords(matches);
+           status.textContent = `${matches.length} DEMO RESULT${matches.length === 1 ? "" : "S"}`;
+           return;
+         }
+ 
+         const url = new URL(SEARCH_CONFIG.endpoint, window.location.href);
+         url.searchParams.set("q", query);
+ 
+         const response = await fetch(url, {
+           headers: { "Accept": "application/json" },
+           signal: controller.signal
+         });
+ 
+         if (!response.ok) {
+           throw new Error(`API returned HTTP ${response.status}`);
+         }
+ 
+         const payload = await response.json();
+         const records = normalizeRecords(payload);
+         renderRecords(records);
+         status.textContent = `${records.length} RESULT${records.length === 1 ? "" : "S"}`;
+       } catch (error) {
+         const message = error.name === "AbortError"
+           ? "Search timed out."
+           : error.message;
+         results.innerHTML = `<div class="error">${escapeHtml(message)}</div>`;
+         status.textContent = "ERROR";
+       } finally {
+         clearTimeout(timeout);
+         button.disabled = false;
+       }
+     }
+ 
+     form.addEventListener("submit", event => {
+       event.preventDefault();
+       const query = input.value.trim();
+       if (!query) {
+         results.innerHTML = '<div class="empty">Enter a search term.</div>';
+         status.textContent = "READY";
+         input.focus();
+         return;
+       }
+       search(query);
+     });
+ 
+     input.addEventListener("keydown", event => {
+       if (event.key === "Escape") {
+         input.value = "";
+         results.innerHTML = "";
+         status.textContent = "READY";
+       }
+     });
+   </script>
+ </body>
+ </html>
